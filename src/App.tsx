@@ -22,7 +22,7 @@ import {
   FileDown, User, ShoppingCart, Briefcase, Bot, Settings, Swords,
   ArrowLeft, Zap, Check, History, Target, Shield, Camera, Edit3, Trash2, Plus,
   BrainCircuit, Circle, Send, Skull, Trophy, FolderOpen, MoveRight,
-  Sparkles, Activity, GripVertical, Circle, Image as ImageIcon, Folder,
+  Sparkles, Activity, GripVertical, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Pause, Play, Square, RotateCcw, AlertCircle,
   Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
   ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Bell, BellRing, GraduationCap,
