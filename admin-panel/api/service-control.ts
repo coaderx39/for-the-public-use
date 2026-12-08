@@ -42,7 +42,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const paused = await readPaused();
       res.setHeader("Cache-Control", "no-store, max-age=0");
       return res.status(200).json({ paused });
-    } catch {
+    } catch (error) {
+      console.error("Service status read failed:", error);
       return res.status(503).json({ error: "Service status unavailable" });
     }
   }
@@ -70,6 +71,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }),
     });
     if (!response.ok) {
+      const errorDetails = await response.text();
+      console.error("Service status save failed:", response.status, errorDetails);
       return res.status(502).json({ error: "Could not save the service status." });
     }
     return res.status(200).json({ success: true, paused: req.body.paused });
