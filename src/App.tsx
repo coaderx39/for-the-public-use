@@ -25,7 +25,7 @@ import {
   Sparkles, Activity, GripVertical, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Play, Square, RotateCcw, AlertCircle,
   Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
-  ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, BarChart2, Crown, Bell, BellRing, GraduationCap,
+  ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, Crown, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
 } from "lucide-react";
 
