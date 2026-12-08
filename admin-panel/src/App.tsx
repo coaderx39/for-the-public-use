@@ -1,54 +1,54 @@
 import { FormEvent, useEffect, useState } from "react";
-import { initializeApp } from "firebase/app";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, User } from "firebase/auth";
-import { doc, getFirestore, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDZIEDwRpOOtYHqwpRlVsgC2AHYMojwoZM",
-  authDomain: "realitytracker-3939393939.firebaseapp.com",
-  projectId: "realitytracker-3939393939",
-  storageBucket: "realitytracker-3939393939.firebasestorage.app",
-  messagingSenderId: "522487820920",
-  appId: "1:522487820920:web:bbaa9259c1e0694edcb38d",
-};
-
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
-const statusRef = doc(db, "serviceControl", "global");
+const API = "/api/service-control";
 
 export default function App() {
-  const [user, setUser] = useState<User | null>(null);
+  const [password, setPassword] = useState("");
+  const [authenticated, setAuthenticated] = useState(false);
   const [paused, setPaused] = useState(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  useEffect(() => onAuthStateChanged(auth, (currentUser) => {
-    setUser(currentUser);
-    setLoading(false);
-  }), []);
-
-  useEffect(() => {
-    if (!user) return;
-    return onSnapshot(statusRef, (snapshot) => {
-      setPaused(snapshot.exists() ? snapshot.data().paused !== false : true);
+  async function refreshStatus() {
+    try {
+      const response = await fetch(API, { cache: "no-store" });
+      if (!response.ok) throw new Error("Unable to load current status.");
+      const data = await response.json();
+      setPaused(data.paused !== false);
       setError("");
-    }, (err) => {
-      console.error(err);
-      setError("Access denied. Check that this account is listed as the admin in Firestore Rules.");
-    });
-  }, [user]);
+    } catch {
+      setError("Could not connect to the control server. Check its configuration.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { void refreshStatus(); }, []);
 
   async function handleLogin(event: FormEvent) {
     event.preventDefault();
     setError("");
+    // Password is verified by the server; no password is stored in the browser.
     try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-    } catch {
-      setError("Login failed. Check your email and password, and make sure the account exists in Firebase Authentication.");
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, paused }),
+      });
+      if (response.status === 401) {
+        setError("Incorrect password. Please try again.");
+        return;
+      }
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Admin server is not configured yet.");
+      }
+      setAuthenticated(true);
+      setPassword("");
+      await refreshStatus();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed.");
     }
   }
 
@@ -56,31 +56,63 @@ export default function App() {
     setSaving(true);
     setError("");
     try {
-      await setDoc(statusRef, { paused: !paused, updatedAt: serverTimestamp() }, { merge: true });
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: sessionPassword, paused: !paused }),
+      });
+      if (response.status === 401) {
+        setAuthenticated(false);
+        throw new Error("Admin session expired. Please sign in again.");
+      }
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not update service status.");
+      setPaused(data.paused);
     } catch (err) {
-      console.error(err);
-      setError("Could not update service status. Confirm this account is authorized in Firestore Rules.");
+      setError(err instanceof Error ? err.message : "Could not update service status.");
     } finally {
       setSaving(false);
     }
   }
 
-  if (loading) return <main className="screen"><div className="panel">Loading secure admin session…</div></main>;
+  const [sessionPassword, setSessionPassword] = useState("");
+  // Keep the credential only in component memory while this tab is open.
+  async function login(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    try {
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, paused }),
+      });
+      if (response.status === 401) throw new Error("Incorrect password.");
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Admin server is not configured yet.");
+      setSessionPassword(password);
+      setPassword("");
+      setAuthenticated(true);
+      setPaused(data.paused);
+      setError("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed.");
+    }
+  }
 
-  if (!user) return (
+  if (loading) return <main className="screen"><div className="panel">Connecting to service control…</div></main>;
+
+  if (!authenticated) return (
     <main className="screen">
-      <form className="panel login" onSubmit={handleLogin}>
+      <form className="panel login" onSubmit={login}>
         <div className="eyebrow">PRIVATE ADMIN ACCESS</div>
         <div className="brand-mark">SC</div>
         <h1>Service Control</h1>
-        <p className="muted">Sign in to manage platform availability.</p>
-        <label>Email address</label>
-        <input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required />
-        <label>Password</label>
+        <p className="muted">Enter your admin password to manage platform availability.</p>
+        <label>Admin password</label>
         <input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
         {error && <p className="error">{error}</p>}
-        <button className="primary" type="submit">Sign in securely</button>
-        <p className="footnote">Admin accounts are created by the project owner in Firebase Authentication.</p>
+        <button className="primary" type="submit">Unlock control panel</button>
+        <p className="footnote">Private access • Secure server-side verification</p>
       </form>
     </main>
   );
@@ -90,9 +122,8 @@ export default function App() {
       <section className="panel dashboard">
         <header className="topline">
           <div><div className="eyebrow">CONTROL CENTER</div><h1>Service Control</h1></div>
-          <button className="quiet" onClick={() => signOut(auth)}>Sign out</button>
+          <button className="quiet" onClick={() => { setAuthenticated(false); setSessionPassword(""); }}>Lock panel</button>
         </header>
-        <p className="muted">Signed in as {user.email}</p>
         <div className={`status-card ${paused ? "is-off" : "is-on"}`}>
           <span className="status-dot" />
           <div><div className="status-label">CURRENT SERVICE STATUS</div><strong>{paused ? "SERVICE PAUSED" : "SERVICE ACTIVE"}</strong></div>
@@ -100,10 +131,10 @@ export default function App() {
         <button className={`toggle ${paused ? "turn-on" : "turn-off"}`} onClick={toggleService} disabled={saving}>
           {saving ? "Updating…" : paused ? "TURN SERVICE ON" : "TURN SERVICE OFF"}
         </button>
-        <p className="hint">{paused ? "Visitors see the maintenance notice. Your app data remains unchanged." : "The main app is available to visitors."}</p>
+        <p className="hint">{paused ? "Visitors see the maintenance notice. App data remains unchanged." : "The main app is available to visitors."}</p>
         {error && <p className="error">{error}</p>}
         <div className="divider" />
-        <p className="footnote">Changes are saved remotely and appear in the main app automatically. No code edit or redeployment is needed.</p>
+        <p className="footnote">Status is saved remotely. No code edits or redeployment are needed for ON/OFF changes.</p>
       </section>
     </main>
   );
