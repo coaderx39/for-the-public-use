@@ -25,7 +25,7 @@ import {
   Sparkles, Activity, GripVertical, Moon, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Pause, Play, Square, RotateCcw, AlertCircle,
   Sliders, Sun, FastForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
-  ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Compass, Bell, BellRing, GraduationCap,
+  ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
 } from "lucide-react";
 
@@ -10777,7 +10777,7 @@ One short, electrifying sentence of raw motivation.`;
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-black text-sm sm:text-base uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                  <Compass size={16} className="text-amber-400" /> Complete 15-Tier Prestige Progression
+                  <Target size={16} className="text-amber-400" /> Complete 15-Tier Prestige Progression
                 </h4>
                 <span className="text-[10px] font-mono text-slate-400">
                   Tier {rankData.currentRank.tier} of 15 Unlocked
