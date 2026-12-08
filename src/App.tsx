@@ -23,7 +23,7 @@ import {
   ArrowLeft, Zap, Check, History, Target, Shield, Camera, Edit3, Trash2, Plus,
   BrainCircuit, Circle, Send, Skull, Trophy, FolderOpen, MoveRight,
   Sparkles, Activity, GripVertical, Image as ImageIcon, Folder,
-  ShieldAlert, Mic, Clock, Volume2, Pause, Play, Square, RotateCcw, AlertCircle,
+  ShieldAlert, Mic, Clock, Volume2, Play, Square, RotateCcw, AlertCircle,
   Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
   ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
@@ -10520,7 +10520,7 @@ One short, electrifying sentence of raw motivation.`;
                         onClick={() => { if (!focusState.isRunning) enterFocusFullscreen(); setFocusState((prev) => ({ ...prev, isRunning: !prev.isRunning, sessionStartedAt: !prev.isRunning ? (prev.sessionStartedAt || Date.now()) : prev.sessionStartedAt })); }}
                         className="flex min-w-[190px] items-center justify-center gap-2 rounded-full bg-[#f9ead0] px-8 py-3.5 text-sm font-black shadow-[0_10px_24px_rgba(95,68,35,0.12)] border border-white/80 active:scale-95 transition-transform"
                       >
-                        {focusState.isRunning ? <Pause size={18} /> : <Play size={18} fill="currentColor" />}
+                        {focusState.isRunning ? <Square size={18} /> : <Play size={18} fill="currentColor" />}
                         {focusState.isRunning ? "Pause Focus" : "Start Focus"}
                       </button>
                     </div>
