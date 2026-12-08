@@ -27,7 +27,11 @@ async function readPaused(): Promise<boolean> {
   const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items?slug=coaderx39-1950`, {
     headers: { Authorization: `Bearer ${VERCEL_ACCESS_TOKEN}` },
   });
-  if (!response.ok) throw new Error("Could not read service status");
+  if (!response.ok) {
+    const errorDetails = await response.text();
+    console.error("Edge Config read failed:", response.status, errorDetails);
+    throw new Error(`Could not read service status (HTTP ${response.status})`);
+  }
   const data = await response.json() as { items?: Array<{ key: string; value: unknown }> };
   const item = data.items?.find((entry) => entry.key === "servicePaused");
   return item ? item.value !== false : true;
