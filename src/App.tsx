@@ -25,7 +25,7 @@ import {
   Sparkles, Activity, GripVertical, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Play, Square, RotateCcw, AlertCircle,
   Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
-  ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Bell, BellRing, GraduationCap,
+  ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, BarChart2, Crown, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
 } from "lucide-react";
 
@@ -10615,7 +10615,7 @@ One short, electrifying sentence of raw motivation.`;
 
                     <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
                       <div className="rounded-[28px] bg-[#f9ead0]/85 p-5 border border-white/70 shadow-sm">
-                        <div className="mb-4 flex items-center justify-between"><div><div className="text-base font-black">Focus breakdown</div><div className="text-xs text-[#88745a]">Time by focus topic</div></div><PieChart size={19} className="text-[#b28a48]" /></div>
+                        <div className="mb-4 flex items-center justify-between"><div><div className="text-base font-black">Focus breakdown</div><div className="text-xs text-[#88745a]">Time by focus topic</div></div><BarChart2 size={19} className="text-[#b28a48]" /></div>
                         <div className="flex flex-col items-center gap-5 sm:flex-row">
                           <div className="relative h-40 w-40 shrink-0 rounded-full" style={{ background: categoryRows.length ? "conic-gradient(" + categoryRows.map(([name, value], i) => categoryColors[i % categoryColors.length] + " 0 " + ((value / categoryTotal) * 100) + "%").join(", ") + ")" : "#ead8b7" }}>
                             <div className="absolute inset-5 flex flex-col items-center justify-center rounded-full bg-[#f4dfb8] text-center"><span className="text-xl font-black">{durationLabel}</span><span className="text-[10px] font-bold text-[#88745a]">Focus time</span></div>
