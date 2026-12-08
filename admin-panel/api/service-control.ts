@@ -64,22 +64,38 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: "A valid service status is required." });
     }
 
-    const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items?slug=coaderx9-1950`, {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${VERCEL_ACCESS_TOKEN}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        items: [{ operation: "upsert", key: "servicePaused", value: req.body.paused }],
-      }),
-    });
-    if (!response.ok) {
-      const errorDetails = await response.text();
-      console.error("Service status save failed:", response.status, errorDetails);
-      return res.status(502).json({ error: "Could not save the service status." });
+    const desiredPaused = req.body.paused;
+    try {
+      const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items?slug=coaderx9-1950`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${VERCEL_ACCESS_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          items: [{ operation: "upsert", key: "servicePaused", value: desiredPaused }],
+        }),
+      });
+      const responseText = await response.text();
+      if (!response.ok) {
+        console.error("Service status save failed:", response.status, responseText);
+        return res.status(502).json({ error: `Vercel could not save the status (HTTP ${response.status}).` });
+      }
+
+      // Do not tell the dashboard that the switch worked until the stored value
+      // has been read back and matches the requested state.
+      const savedPaused = await readPaused();
+      if (savedPaused !== desiredPaused) {
+        console.error("Service status verification mismatch:", { desiredPaused, savedPaused, responseText });
+        return res.status(502).json({ error: "Vercel accepted the update, but the saved status did not change. Please check the Vercel access-token permissions." });
+      }
+
+      res.setHeader("Cache-Control", "no-store, max-age=0");
+      return res.status(200).json({ success: true, paused: savedPaused });
+    } catch (error) {
+      console.error("Service status update/verification failed:", error);
+      return res.status(502).json({ error: "Could not verify the saved service status. Please try again." });
     }
-    return res.status(200).json({ success: true, paused: req.body.paused });
   }
 
   res.setHeader("Allow", "GET, POST, OPTIONS");
