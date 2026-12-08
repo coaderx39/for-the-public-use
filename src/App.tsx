@@ -24,7 +24,7 @@ import {
   BrainCircuit, Circle, Send, Skull, Trophy, FolderOpen, MoveRight,
   Sparkles, Activity, GripVertical, Moon, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Pause, Play, Square, RotateCcw, AlertCircle,
-  Sliders, Sun, FastForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
+  Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
   ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
 } from "lucide-react";
@@ -10514,7 +10514,7 @@ One short, electrifying sentence of raw motivation.`;
                         title="Skip current focus phase"
                         aria-label="Skip current focus phase"
                       >
-                        <FastForward size={17} /> Skip
+                        <SkipForward size={17} /> Skip
                       </button>
                       <button
                         onClick={() => { if (!focusState.isRunning) enterFocusFullscreen(); setFocusState((prev) => ({ ...prev, isRunning: !prev.isRunning, sessionStartedAt: !prev.isRunning ? (prev.sessionStartedAt || Date.now()) : prev.sessionStartedAt })); }}
