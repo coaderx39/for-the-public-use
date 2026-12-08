@@ -8,7 +8,7 @@ const MAIN_APP_ORIGIN = "https://prateekpublic.vercel.app";
 
 function cors(req: VercelRequest, res: VercelResponse) {
   const origin = req.headers.origin;
-  if (origin === MAIN_APP_ORIGIN || origin === "https://service-control-admin.vercel.app") {
+  if (origin === MAIN_APP_ORIGIN || origin === "https://service-control-admin.vercel.app" || (origin?.startsWith("https://prateekpublic-") && origin.endsWith(".vercel.app"))) {
     res.setHeader("Access-Control-Allow-Origin", origin);
   }
   res.setHeader("Vary", "Origin");
@@ -24,7 +24,7 @@ function safeEqual(a: string, b: string) {
 
 async function readPaused(): Promise<boolean> {
   if (!EDGE_CONFIG_ID || !VERCEL_ACCESS_TOKEN) throw new Error("Server configuration missing");
-  const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items`, {
+  const response = await fetch(`https://api.vercel.com/v1/global-config/${EDGE_CONFIG_ID}/items`, {
     headers: { Authorization: `Bearer ${VERCEL_ACCESS_TOKEN}` },
   });
   if (!response.ok) throw new Error("Could not read service status");
