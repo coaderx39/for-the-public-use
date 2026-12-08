@@ -24,7 +24,7 @@ import {
   BrainCircuit, Circle, Send, Skull, Trophy, FolderOpen, MoveRight,
   Sparkles, Activity, GripVertical, Moon, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Pause, Play, Square, RotateCcw, AlertCircle,
-  Sliders, Sun, FastForward, Coffee, RefreshCw, Award, Timer, Layers, CheckSquare,
+  Sliders, Sun, FastForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
   ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Compass, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
 } from "lucide-react";
@@ -10186,7 +10186,7 @@ One short, electrifying sentence of raw motivation.`;
                     { id: 'arena', icon: Swords, label: 'ARENA', featureKey: "levelMap" },
                     {
                       id: 'tracker',
-                      icon: CheckSquare,
+                      icon: SquareCheck,
                       label: 'TRACKER',
                       onClick: () => {
                         setSelectedDate(todayStr);
