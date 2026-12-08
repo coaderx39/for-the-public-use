@@ -8,7 +8,7 @@ The Admin App is a separate Vite app in `admin-panel/`. It uses the same Firebas
 2. Open **Authentication → Sign-in method** and enable **Email/Password**.
 3. Open **Authentication → Users** and create the owner/admin account. Do not share its password in chat or commit it to GitHub.
 4. Open **Firestore Database → Rules**.
-5. Replace `REPLACE_WITH_ADMIN_EMAIL` in the root `firestore.rules` file with the exact admin email, then publish those rules in the Firebase Console. These rules are important: the Admin App UI alone is not the security boundary.
+5. Add the `match /serviceControl/global` rule block from the root `firestore.rules` file inside your existing `match /databases/{database}/documents` block. Replace `REPLACE_WITH_ADMIN_EMAIL` with the exact admin email, then publish. **Do not replace your entire existing ruleset with this snippet** — preserve all existing rules for the main app's user data. These rules are important: the Admin App UI alone is not the security boundary.
 6. Keep Anonymous Authentication enabled because the main app uses it for visitor sessions.
 
 ## Deploy the separate Admin App
