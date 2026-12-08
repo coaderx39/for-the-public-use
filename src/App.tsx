@@ -31,6 +31,9 @@ import {
 
 declare const __initial_auth_token: any;
 
+// Set to false when normal app access should resume.
+const SERVICE_ACCESS_PAUSED = true;
+
 // ==========================================
 // OFFICIAL VECTOR APP LOGO (CLEAN & AESTHETIC)
 // ==========================================
@@ -9893,6 +9896,33 @@ One short, electrifying sentence of raw motivation.`;
   // ==========================================
   // TOP BAR & APP WRAPPER (MOBILE-FIRST ARCHITECTURE)
   // ==========================================
+  // ==========================================
+  // GLOBAL SERVICE ACCESS NOTICE
+  // ==========================================
+  if (SERVICE_ACCESS_PAUSED) {
+    return (
+      <main className="min-h-screen min-h-[100dvh] bg-[#07090d] text-white flex items-center justify-center px-5 py-10 relative overflow-hidden">
+        <div className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -left-32 w-96 h-96 rounded-full bg-sky-500/10 blur-3xl pointer-events-none" />
+        <section className="relative w-full max-w-xl rounded-3xl border border-white/10 bg-[#10141c]/95 p-7 sm:p-10 text-center shadow-2xl shadow-black/40">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/25 bg-amber-400/10 text-3xl">⚙</div>
+          <p className="mb-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-amber-300">Service Access Notice</p>
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Service Temporarily Paused</h1>
+          <div className="mx-auto my-6 h-px w-16 bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
+          <h2 className="mb-3 text-sm sm:text-base font-bold text-slate-200">Backend Server Renewal Required</h2>
+          <p className="mx-auto max-w-md text-sm sm:text-base leading-7 text-slate-400">
+            Access to this platform is temporarily paused while backend server renewal and maintenance are arranged.
+            Please contact the developer for assistance and further information.
+          </p>
+          <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs sm:text-sm leading-6 text-slate-400">
+            Service access will be restored once the backend is renewed and the platform is available again.
+          </div>
+          <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600">Thank you for your patience</p>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <div className={`min-h-screen ${t.appBg} ${t.fontHeading} transition-colors duration-500 relative overflow-x-hidden`}>
       {/* FLOATING TOP MODE CAPSULE (MOBILE ERGONOMIC) */}
