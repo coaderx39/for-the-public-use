@@ -1,24 +1,38 @@
 # Remote Service Control — setup
 
-The Admin App is a separate Vite app in `admin-panel/`. It uses the same Firebase project as the main app.
+The Admin App is a separate Vite app in `admin-panel/`. It does not use Firebase for service availability or admin login. The main app continues using Firebase for its existing user data and features; those parts are unchanged.
 
-## One-time Firebase setup
+## What it does
 
-1. In Firebase Console, open project **realitytracker-3939393939**.
-2. Open **Authentication → Sign-in method** and enable **Email/Password**.
-3. Open **Authentication → Users** and create the owner/admin account. Do not share its password in chat or commit it to GitHub.
-4. Open **Firestore Database → Rules**.
-5. Add the `match /serviceControl/global` rule block from the root `firestore.rules` file inside your existing `match /databases/{database}/documents` block. Replace `REPLACE_WITH_ADMIN_EMAIL` with the exact admin email, then publish. **Do not replace your entire existing ruleset with this snippet** — preserve all existing rules for the main app's user data. These rules are important: the Admin App UI alone is not the security boundary.
-6. Keep Anonymous Authentication enabled because the main app uses it for visitor sessions.
+- Admin page: `https://service-control-admin.vercel.app`
+- One password field and one ON/OFF switch.
+- Status is stored in Vercel Global Config under the key `servicePaused`.
+- The main app checks the status automatically every 30 seconds.
+- No code edits or redeployment are needed when switching availability.
 
-## Deploy the separate Admin App
+## One-time Vercel setup
 
-Create a second Vercel project linked to this same GitHub repository and set its **Root Directory** to `admin-panel`. Vercel should detect Vite; build command is `npm run build`, output directory is `dist`.
+In the Vercel project **service-control-admin** (Root Directory: `admin-panel`), open **Settings → Environment Variables** and add:
 
-The main app continues to deploy from the repository root. Once both apps are deployed and Firestore rules are published, sign in to the Admin App with the admin account and use the ON/OFF button. The main app listens to the Firestore document `serviceControl/global` and updates automatically.
+1. `ADMIN_PASSWORD` — choose a strong password yourself. Do not send it in chat or commit it to GitHub.
+2. `VERCEL_ACCESS_TOKEN` — create a Vercel account/team access token from Vercel **Account Settings → Tokens**. Give it access to the team that owns this project and keep it secret. Do not use an Edge Config read token here; the API needs a Vercel access token to update the config.
 
-## Default and safety behavior
+The `EDGE_CONFIG_ID` variable has already been added to this project.
 
-If the service status document does not exist, or the main app cannot verify its status, the main app shows the maintenance notice (paused by default). The first successful ON/OFF action creates the document.
+Set the variables for **Production** (and Preview if you want preview deployments to work), save them, then redeploy the Admin App so the serverless function receives the new values.
 
-This is a frontend access/maintenance switch, not a replacement for server-side authorization on private APIs or protected data.
+## Deployment configuration
+
+The Admin Vercel project must use:
+- Git repository: `coaderx39/for-the-public-use`
+- Root Directory: `admin-panel`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+The main app continues to deploy from the repository root.
+
+## Safety notes
+
+The password is checked by the serverless API; it is not stored in browser local storage. The Vercel access token is only used server-side. Do not place either secret in frontend environment variables or source code.
+
+This switch controls the app's frontend availability notice. It does not replace authorization checks on private APIs or protected data.
