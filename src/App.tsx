@@ -24,7 +24,7 @@ import {
   BrainCircuit, Circle, Send, Skull, Trophy, FolderOpen, MoveRight,
   Sparkles, Activity, GripVertical, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Square, RotateCcw, AlertCircle,
-  Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
+  Sliders, Sun, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
   ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, Crown, Bell, BellRing, GraduationCap,
   Users, CalendarDays, CheckCheck, Crosshair, Heart, Smile, Share2, MessageSquare
 } from "lucide-react";
@@ -38,6 +38,14 @@ const SERVICE_ACCESS_PAUSED = true;
 const PlayIcon = ({ size = 24 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M7 4.5v15L19 12 7 4.5Z" />
+  </svg>
+);
+
+// Local skip icon avoids relying on a missing Lucide export.
+const SkipForwardIcon = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 4l10 8-10 8V4Z" />
+    <path d="M19 5v14" />
   </svg>
 );
 
@@ -10522,7 +10530,7 @@ One short, electrifying sentence of raw motivation.`;
                         title="Skip current focus phase"
                         aria-label="Skip current focus phase"
                       >
-                        <SkipForward size={17} /> Skip
+                        <SkipForwardIcon size={17} /> Skip
                       </button>
                       <button
                         onClick={() => { if (!focusState.isRunning) enterFocusFullscreen(); setFocusState((prev) => ({ ...prev, isRunning: !prev.isRunning, sessionStartedAt: !prev.isRunning ? (prev.sessionStartedAt || Date.now()) : prev.sessionStartedAt })); }}
