@@ -2065,22 +2065,28 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
-  // Read the remote service switch. Keep access paused if the status cannot be verified.
+  // Read service availability from the independent Vercel control API.
+  // Poll periodically so admin changes take effect without a redeployment.
   useEffect(() => {
-    if (!user) return;
-    const serviceStatusRef = doc(db, "serviceControl", "global");
-    const unsubscribe = onSnapshot(
-      serviceStatusRef,
-      (snapshot) => {
-        setServicePaused(snapshot.exists() ? snapshot.data().paused !== false : true);
-      },
-      (error) => {
+    let active = true;
+    const checkServiceStatus = async () => {
+      try {
+        const response = await fetch("https://service-control-admin.vercel.app/api/service-control", { cache: "no-store" });
+        if (!response.ok) throw new Error("Service status unavailable");
+        const data = await response.json();
+        if (active) setServicePaused(data.paused !== false);
+      } catch (error) {
         console.error("Service status could not be loaded:", error);
-        setServicePaused(true);
+        if (active) setServicePaused(true);
       }
-    );
-    return () => unsubscribe();
-  }, [user]);
+    };
+    checkServiceStatus();
+    const interval = window.setInterval(checkServiceStatus, 30000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     if (!user) {
