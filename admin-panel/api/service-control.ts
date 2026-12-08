@@ -24,7 +24,7 @@ function safeEqual(a: string, b: string) {
 
 async function readPaused(): Promise<boolean> {
   if (!EDGE_CONFIG_ID || !VERCEL_ACCESS_TOKEN) throw new Error("Server configuration missing");
-  const response = await fetch(`https://api.vercel.com/v1/global-config/${EDGE_CONFIG_ID}/items`, {
+  const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items?slug=coaderx39-1950`, {
     headers: { Authorization: `Bearer ${VERCEL_ACCESS_TOKEN}` },
   });
   if (!response.ok) throw new Error("Could not read service status");
@@ -59,7 +59,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: "A valid service status is required." });
     }
 
-    const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items`, {
+    const response = await fetch(`https://api.vercel.com/v1/edge-config/${EDGE_CONFIG_ID}/items?slug=coaderx39-1950`, {
       method: "PATCH",
       headers: {
         Authorization: `Bearer ${VERCEL_ACCESS_TOKEN}`,
