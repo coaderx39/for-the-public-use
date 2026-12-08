@@ -31,8 +31,7 @@ import {
 
 declare const __initial_auth_token: any;
 
-// Set to false when normal app access should resume.
-const SERVICE_ACCESS_PAUSED = true;
+// Service availability is controlled remotely from the separate Admin App.
 
 // ==========================================
 // OFFICIAL VECTOR APP LOGO (CLEAN & AESTHETIC)
@@ -1722,6 +1721,7 @@ const LongPressItem = ({ item, onDelete, children, duration = 800, t }: any) => 
 export default function App() {
   const [appMode, setAppMode] = useState<"habit" | "brain" | "krishna">("habit");
   const [user, setUser] = useState<any>(null);
+  const [servicePaused, setServicePaused] = useState(true);
   const [todayStr, setTodayStr] = useState(getRealTodayStr());
   const [toast, setToast] = useState<any>(null);
   const [errorMsg, setErrorMsg] = useState("");
@@ -2064,6 +2064,23 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, setUser);
     return () => unsubscribe();
   }, []);
+
+  // Read the remote service switch. Keep access paused if the status cannot be verified.
+  useEffect(() => {
+    if (!user) return;
+    const serviceStatusRef = doc(db, "serviceControl", "global");
+    const unsubscribe = onSnapshot(
+      serviceStatusRef,
+      (snapshot) => {
+        setServicePaused(snapshot.exists() ? snapshot.data().paused !== false : true);
+      },
+      (error) => {
+        console.error("Service status could not be loaded:", error);
+        setServicePaused(true);
+      }
+    );
+    return () => unsubscribe();
+  }, [user]);
 
   useEffect(() => {
     if (!user) {
@@ -9899,7 +9916,7 @@ One short, electrifying sentence of raw motivation.`;
   // ==========================================
   // GLOBAL SERVICE ACCESS NOTICE
   // ==========================================
-  if (SERVICE_ACCESS_PAUSED) {
+  if (servicePaused) {
     return (
       <main className="min-h-screen min-h-[100dvh] bg-[#07090d] text-white flex items-center justify-center px-5 py-10 relative overflow-hidden">
         <div className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
