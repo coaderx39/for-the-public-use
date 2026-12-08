@@ -26,31 +26,6 @@ export default function App() {
 
   useEffect(() => { void refreshStatus(); }, []);
 
-  async function handleLogin(event: FormEvent) {
-    event.preventDefault();
-    setError("");
-    // Password is verified by the server; no password is stored in the browser.
-    try {
-      const response = await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, paused }),
-      });
-      if (response.status === 401) {
-        setError("Incorrect password. Please try again.");
-        return;
-      }
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "Admin server is not configured yet.");
-      }
-      setAuthenticated(true);
-      setPassword("");
-      await refreshStatus();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed.");
-    }
-  }
 
   async function toggleService() {
     setSaving(true);
