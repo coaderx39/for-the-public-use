@@ -22,7 +22,7 @@ import {
   FileDown, User, ShoppingCart, Briefcase, Bot, Settings, Swords,
   ArrowLeft, Zap, Check, History, Target, Shield, Camera, Edit3, Trash2, Plus,
   BrainCircuit, Circle, Send, Skull, Trophy, FolderOpen, MoveRight,
-  Sparkles, Activity, GripVertical, Moon, Image as ImageIcon, Folder,
+  Sparkles, Activity, GripVertical, Circle, Image as ImageIcon, Folder,
   ShieldAlert, Mic, Clock, Volume2, Pause, Play, Square, RotateCcw, AlertCircle,
   Sliders, Sun, SkipForward, Coffee, RefreshCw, Award, Timer, Layers, SquareCheck,
   ListTodo, Inbox, TrendingUp, TrendingDown, ArrowRight, PieChart, Crown, Bell, BellRing, GraduationCap,
@@ -10235,14 +10235,14 @@ One short, electrifying sentence of raw motivation.`;
                       onClick={() => setIsNightShiftOpen(true)}
                       className={`px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-widest rounded-2xl tap-effect hover-lift transition-all shadow-2xl ${t.btnWarning} ${t.fontHeading}`}
                     >
-                      <Moon size={16} className="sm:size-5 stroke-[2.5]" />
+                      <Circle size={16} className="sm:size-5 stroke-[2.5]" />
                       <span>PLAN TOMORROW</span>
                     </button>
                   ) : (
                     <div className={`p-4 sm:p-6 w-[calc(100vw-28px)] max-w-[320px] shadow-2xl shadow-black/60 rounded-3xl border backdrop-blur-2xl ${t.card} ${t.borderAccent}`}>
                        <div className={`flex justify-between items-center mb-4 border-b pb-2.5 ${t.borderAccent} opacity-80`}>
                          <h3 className={`font-black text-[10px] sm:text-xs uppercase tracking-widest flex items-center gap-2 ${t.textAccent}`}>
-                           <Moon size={14} className="sm:size-4 stroke-[3]"/> NIGHT SHIFT INBOX
+                           <Circle size={14} className="sm:size-4 stroke-[3]"/> NIGHT SHIFT INBOX
                          </h3>
                          <button onClick={() => setIsNightShiftOpen(false)} className={`transition-colors ${t.textMuted} hover:text-red-500 tap-effect p-1`}>
                            <X size={15} className="stroke-[3]"/>
